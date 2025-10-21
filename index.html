@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ĐỒNG HỒ SỐ</title>
+    <style>
+        body {
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(-45deg, #d99193, #fac4c4, #c4fae2, #fbc2eb, #a18cd1);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        @keyframes gradientBG {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        #thoigian {
+            font-size: 90px;
+            color: #fff;
+            text-shadow: 0 0 10px #0ff, 0 0 20px #0ff, 0 0 30px #0ff;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 40px 70px;
+            border-radius: 20px;
+            border: 3px solid rgba(123, 223, 198, 0.3);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+            animation: pulse 1s infinite;
+            transition: all 0.2s ease-in-out;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                text-shadow: 0 0 10px #0ff;
+            }
+
+            50% {
+                transform: scale(1.02);
+                text-shadow: 0 0 20px #0ff;
+            }
+
+            100% {
+                transform: scale(1);
+                text-shadow: 0 0 10px #0ff;
+            }
+        }
+
+       
+    </style>
+</head>
+
+<body onload="hienthithoigian()">
+
+    <div id="thoigian"></div>
+
+    
+        <script>
+            function hienthithoigian() {
+                const t = new Date();
+                let h = t.getHours();
+                let m = t.getMinutes();
+                let s = t.getSeconds();
+
+                m = dinhdang2so(m);
+                s = dinhdang2so(s);
+
+                document.getElementById("thoigian").innerHTML = h + ":" + m + ":" + s;
+
+                setTimeout(hienthithoigian, 1000);
+            }
+
+            function dinhdang2so(x) {
+                if (x < 10) {
+                    x = "0" + x;
+                }
+                return x;
+            }
+        </script>
+
+</body>
+
+</html>
